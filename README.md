@@ -1,0 +1,40 @@
+# N Birla Group Website
+Static site: HTML + CSS + vanilla JavaScript. **No framework, no build step, no database.**
+External resource: Google Fonts only (Cormorant Garamond ≈ Agatho, Montserrat).
+
+## Folders
+```
+*.html            index, projects, project (?id=…), about, why, presence, investors, news, contact, 404
+css/style.css     styling + light/dark themes
+js/data.js        ★ ALL content & settings (edit this file)
+js/main.js        header/footer, loader, theme, sliders, maps, plot map, forms
+assets/img/       images & logos      assets/media/film.mp4   brochure/video files
+assets/brochures/<project-id>.pdf     assets/brochure.pdf  assets/investor-brief.pdf
+robots.txt, sitemap.xml  (replace YOURDOMAIN.com)
+```
+Logos (green background) are already in `assets/img/`. Images from the concept PDF are **low-resolution placeholders** — replace them with the same file names (see REQUIREMENTS.md).
+
+## Test locally
+```
+cd n-birla-website
+python3 -m http.server 8000      # open http://localhost:8000
+```
+
+## Push to GitHub and go live (GitHub Pages)
+1. Create an account at github.com, click **New repository** → name it e.g. `n-birla-website` → **Create** (leave it empty, public).
+2. Install Git (git-scm.com). In a terminal, inside the project folder:
+```
+git init
+git add .
+git commit -m "N Birla Group website"
+git branch -M main
+git remote add origin https://github.com/<your-username>/n-birla-website.git
+git push -u origin main
+```
+3. On GitHub: repo → **Settings → Pages → Source: Deploy from a branch → Branch: `main` / `(root)` → Save**.
+4. After ~1 minute the site is live at `https://<your-username>.github.io/n-birla-website/`.
+5. Custom domain (optional): Settings → Pages → *Custom domain* → `nbirlagroup.com`; at your domain registrar add a CNAME record `www → <your-username>.github.io` (and A records `185.199.108.153`, `.109.153`, `.110.153`, `.111.153` for the bare domain). Tick **Enforce HTTPS**.
+6. Updating later: edit files → `git add . && git commit -m "update" && git push`.
+
+## Enquiry forms
+Default: opens WhatsApp with the lead details. For email/sheet delivery: create a free form at formspree.io and paste its URL into `formEndpoint` in `js/data.js`.
