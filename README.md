@@ -5,7 +5,9 @@ External resource: Google Fonts only (Cormorant Garamond ≈ Agatho, Montserrat)
 ## Folders
 ```
 *.html            index, projects, project (?id=…), about, why, presence, investors, news, contact, 404
-css/style.css     styling + light/dark themes
+css/style.css     styling (single green brand theme)
+js/mp.js          Madhya Pradesh outline + map helper
+backend/          Code.gs + SETUP.md — enquiry backend (Google Sheet)
 js/data.js        ★ ALL content & settings (edit this file)
 js/main.js        header/footer, loader, theme, sliders, maps, plot map, forms
 assets/img/       images & logos      assets/media/film.mp4   brochure/video files
@@ -36,5 +38,16 @@ git push -u origin main
 5. Custom domain (optional): Settings → Pages → *Custom domain* → `nbirlagroup.com`; at your domain registrar add a CNAME record `www → <your-username>.github.io` (and A records `185.199.108.153`, `.109.153`, `.110.153`, `.111.153` for the bare domain). Tick **Enforce HTTPS**.
 6. Updating later: edit files → `git add . && git commit -m "update" && git push`.
 
-## Enquiry forms
-Default: opens WhatsApp with the lead details. For email/sheet delivery: create a free form at formspree.io and paste its URL into `formEndpoint` in `js/data.js`.
+## Enquiry backend
+Follow `backend/SETUP.md` (10 min): every enquiry / site-visit request is saved to a Google Sheet and emailed to you. Paste the Apps Script URL into `formEndpoint` in `js/data.js`. Until then, forms open WhatsApp.
+
+## Madhya Pradesh border
+The map automatically loads the official Madhya Pradesh GeoJSON (with district lines) from the jsDelivr CDN. To make the site independent of the CDN, save a copy once (run inside the project folder):
+```
+mkdir -p assets/data
+curl -L -o assets/data/madhya-pradesh.geojson https://cdn.jsdelivr.net/gh/udit-001/india-maps-data@2884453/geojson/states/madhya-pradesh.geojson
+```
+then commit and push it. If neither file loads, an approximate outline is shown.
+
+## Map pins
+Edit `places` (town lat/lon) in `js/data.js`. For the exact spot of a project add `lat:` and `lon:` to that project — a small pin appears when you zoom in. Dudgaon needs its coordinates (right-click the spot in Google Maps → copy the lat, lon).

@@ -40,3 +40,13 @@ Project ids: `sunder-nagar-sirali`, `govinda-green`, `venkatesh-villa`, `shri-su
 - [ ] News/blog posts: title, tag, short text, image
 - [ ] Legal: RERA registration numbers, privacy policy & terms text, any disclaimers
 - [ ] Agatho font files (licensed web fonts, .woff2) if the exact heading font is required
+
+## 6. Added after the project sheet (still needed)
+- [ ] For EVERY project: total **area (acres/sq ft)**, **number of plots**, **plot size range** (only Govinda Green, Dhyan Singh Solanki and Sunder Nagar have sizes in the sheet) — shown on the map cards and project pages
+- [ ] Exact **Google Maps pin** for each project (only Dhyan Singh Solanki has one) and exact coordinates for **Dudgaon** (Sukhnivas Residency) so its pin can show
+- [ ] RERA numbers for projects not yet listed (Om Meadows, Sunder Nagar, Dhyan Singh Solanki, Narendra Heritage, Vistara Valley, Govinda Green, Sukhnivas, Maharaja Bhanu Prakash)
+- [ ] Real images for the 5 new projects (Om Meadows, Narendra Heritage, Vistara Valley, Sukhnivas, Maharaja Bhanu Prakash) — current ones are placeholders
+- [ ] Om Meadows: launch date, plot sizes, USPs, brochure, RERA, distances
+- [ ] Contact number per project / site-visit details (empty in the sheet)
+- [ ] Exact site coordinates (lat/lon) or full Google Maps link for each project, so each site gets its own exact pin
+- [ ] Google Sheet + Apps Script URL for enquiries (see backend/SETUP.md) and the email that should receive alerts
